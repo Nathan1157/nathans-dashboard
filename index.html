@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nathan's Dashboard</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#1a2233; --card2:#212c42; --text:#e8edf5; --muted:#9fb0c7;
+    --accent:#4da3ff; --good:#3ecf6f; --warn:#ffb02e; --bad:#ff5f56; --line:#2c3a55;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; padding:16px; max-width:920px; margin:0 auto;}
+  h1{font-size:22px; margin-bottom:2px;}
+  .sub{color:var(--muted); font-size:13px; margin-bottom:14px;}
+  nav{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;}
+  nav a{color:var(--accent); text-decoration:none; font-size:13px; background:var(--card); border:1px solid var(--line); padding:5px 11px; border-radius:999px;}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:680px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px;}
+  .card.wide{grid-column:1 / -1;}
+  .card h2{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:10px;}
+  .row{display:flex; justify-content:space-between; gap:10px; padding:4px 0; font-size:14px; border-bottom:1px solid rgba(255,255,255,.04);}
+  .row:last-child{border-bottom:none;}
+  .row .v{font-weight:600; text-align:right; white-space:nowrap;}
+  .muted{color:var(--muted);}
+  .bar{height:10px; background:var(--card2); border-radius:6px; overflow:hidden; margin:6px 0 10px;}
+  .bar > div{height:100%; background:var(--accent);}
+  .bar.good > div{background:var(--good);}
+  .bar.warn > div{background:var(--warn);}
+  .pill{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700;}
+  .pill.warn{background:rgba(255,176,46,.15); color:var(--warn); border:1px solid var(--warn);}
+  .pill.bad{background:rgba(255,95,86,.12); color:var(--bad); border:1px solid var(--bad);}
+  .big{font-size:24px; font-weight:700;}
+  ul{list-style:none;} li{padding:4px 0; font-size:14px; border-bottom:1px solid rgba(255,255,255,.04);}
+  li:last-child{border-bottom:none;}
+  #gate{position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center; z-index:10;}
+  #gate .box{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; width:min(340px,90vw); text-align:center;}
+  #gate p{color:var(--muted); font-size:13px; margin:10px 0 16px;}
+  #gate input{width:100%; padding:11px; border-radius:8px; border:1px solid var(--line); background:var(--card2); color:var(--text); font-size:16px; margin-bottom:10px;}
+  #gate button{width:100%; padding:11px; border:none; border-radius:8px; background:var(--accent); color:#fff; font-size:15px; font-weight:700; cursor:pointer;}
+  #gate .err{color:var(--bad); font-size:13px; min-height:18px; margin-top:8px;}
+  #app{display:none;}
+  .foot{color:var(--muted); font-size:12px; text-align:center; margin:18px 0 6px;}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <h1>🔒 Nathan's Dashboard</h1>
+    <p id="gate-msg">Enter your password to continue.</p>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+    <input type="password" id="pw2" placeholder="Confirm password" style="display:none">
+    <button id="gate-btn">Unlock</button>
+    <div class="err" id="gate-err"></div>
+  </div>
+</div>
+
+<div id="app">
+  <h1>Nathan's Dashboard</h1>
+  <div class="sub">Updated Wed, Dec 23, 2026 · Canonsburg, PA · Everything Jarvis tracks, in one place</div>
+
+  <nav>
+    <a href="#life">Life Meter</a><a href="#money">Money</a><a href="#split">Dec 24 Split</a>
+    <a href="#bills">Bills</a><a href="#work">Work &amp; Pay</a><a href="#credit">Credit</a>
+    <a href="#jobs">Job Search</a><a href="#health">Health</a><a href="#home">Home &amp; Car</a>
+    <a href="#projects">Projects</a><a href="#steelers">Steelers</a><a href="#queue">Waiting</a>
+  </nav>
+
+  <div class="grid">
+
+    <div class="card" id="life">
+      <h2>Life Meter</h2>
+      <div class="row"><span>Status</span><span class="v"><span class="pill warn">SLIPPING</span></span></div>
+      <div class="row"><span>Progress to goal</span><span class="v">14%</span></div>
+      <div class="bar"><div style="width:14%"></div></div>
+      <div class="row"><span>Progress to plan</span><span class="v">91%</span></div>
+      <div class="bar good"><div style="width:91%"></div></div>
+      <div class="row"><span>Weakest domains</span><span class="v">Finances 78% · Adult systems 70%</span></div>
+    </div>
+
+    <div class="card" id="money">
+      <h2>Money — Phase &amp; Balances</h2>
+      <div class="row"><span>Status</span><span class="v">RESTRICTED · Stage 1</span></div>
+      <div class="row"><span>Phase A — Emergency</span><span class="v">$0 / $1,000 (0%)</span></div>
+      <div class="bar"><div style="width:0%"></div></div>
+      <div class="row"><span>Total reserves</span><span class="v">$0 / $3,000</span></div>
+      <div class="row"><span>Huntington checking</span><span class="v">$13.61</span></div>
+      <div class="row"><span>Vault (Jan rent earmark)</span><span class="v">$223.54</span></div>
+      <div class="row"><span>Apple Cash</span><span class="v">$71.56</span></div>
+      <div class="row"><span>Cash App</span><span class="v">$16.44</span></div>
+      <div class="row"><span>Total real funds</span><span class="v">$325.15</span></div>
+      <div class="row"><span>Rent fund</span><span class="v">$223.54 / $850</span></div>
+      <div class="row"><span>Gas (Dec 17–23 week)</span><span class="v">$89 / $175</span></div>
+      <div class="row"><span>Meal allowance</span><span class="v">$15 / workday (RESTRICTED)</span></div>
+      <div class="row"><span>Tax accrued</span><span class="v">$451.14</span></div>
+    </div>
+
+    <div class="card wide" id="split">
+      <h2>Tomorrow — Dec 24 Paycheck Split ($6,173.99 confirmed)</h2>
+      <div class="row"><span>Tax → TurboTax card</span><span class="v">$1,685.94</span></div>
+      <div class="row"><span>Pennie first premium (paid direct)</span><span class="v">$323.15</span></div>
+      <div class="row"><span>AT&amp;T (due Dec 24)</span><span class="v">$206.21</span></div>
+      <div class="row"><span>PA court overdue ticket</span><span class="v">~$132.31</span></div>
+      <div class="row"><span>Vault restoration owed</span><span class="v">$105.00</span></div>
+      <div class="row"><span>January rent → vault</span><span class="v">$445.85</span></div>
+      <div class="row"><span>Click2Mail credit letters (by 8 PM)</span><span class="v">$45.11</span></div>
+      <div class="row"><span>Christmas restoration</span><span class="v">$250.00</span></div>
+      <div class="row"><span>Gas Dec 24–30 + food (4 workdays)</span><span class="v">$175 + $60</span></div>
+      <div class="row"><span>Checking buffer (stays)</span><span class="v">$250.00</span></div>
+      <div class="row"><span>Remainder → vault</span><span class="v">~$2,508 → Phase A fills to $1,000 · Phase B ~$1,508 / $2,000</span></div>
+    </div>
+
+    <div class="card" id="bills">
+      <h2>Bills &amp; Due Dates</h2>
+      <ul>
+        <li>Dec 24 — AT&amp;T $206.21 · court ticket ~$132.31 · Pennie $323.15</li>
+        <li>Jan 1 — Rent $850 (Apple Cash) · Costco renews ~$65 · Pennie coverage starts</li>
+        <li>Jan 3 — AT&amp;T extra line cancels → ~$139–140/mo</li>
+        <li>Jan 11 — West Penn Power $614.40 · PA courts $150 (bal. $545.92)</li>
+        <li>Jan 12 — Capital One deposit $200 deadline (Jan 7 backstop)</li>
+        <li>Monthly — Ally Auto $427.84 (Cash App card) · myFICO $31.75 · Patreon $7.95 · DigitalOcean $12.72</li>
+        <li>West Penn Equal Payment Plan $351/mo — decision pending</li>
+      </ul>
+    </div>
+
+    <div class="card" id="work">
+      <h2>Work &amp; Pay Forecast</h2>
+      <div class="row"><span>Dec 24 check</span><span class="v">$6,173.99 ✓ confirmed</span></div>
+      <div class="row"><span>Dec 31</span><span class="v">$2,463.12 priced</span></div>
+      <div class="row"><span>Jan 7</span><span class="v">$328.11</span></div>
+      <div class="row"><span>Jan 14</span><span class="v">$603.34</span></div>
+      <div class="row"><span>Jan 21</span><span class="v">$315.25</span></div>
+      <div class="row"><span>Jan 28</span><span class="v">$126.10</span></div>
+      <div class="row"><span>Feb 4</span><span class="v">$1,486.61</span></div>
+      <div class="row"><span>Watch</span><span class="v">Hunter $1,303.74 must invoice by Dec 29</span></div>
+      <div class="row"><span>Business mileage 2026</span><span class="v">23,366.37 mi · ~$17,268 deduction</span></div>
+      <div class="row"><span>Dec 23 appointments</span><span class="v">4 stops — Pittsburgh · Monroeville · Homewood · Greensburg (~127 mi, logging)</span></div>
+    </div>
+
+    <div class="card" id="credit">
+      <h2>Credit Recovery</h2>
+      <div class="row"><span>FICO mortgage mid</span><span class="v">563 (Dec 18)</span></div>
+      <div class="row"><span>FICO 8</span><span class="v">EQ 566 · TU 580 · EX 569</span></div>
+      <div class="row"><span>Collections / public records</span><span class="v">Zero</span></div>
+      <ul>
+        <li>4 credit letters → Click2Mail Dec 24, $45.11</li>
+        <li>Capital One Secured: $200 limit, $200 deposit due Jan 12</li>
+        <li>Sequium $330.18: validation dispute sent Dec 20 — paused until verified (deadline Feb 2)</li>
+        <li>Discover $222 charge-off: deferred (SOL likely expired)</li>
+      </ul>
+    </div>
+
+    <div class="card" id="jobs">
+      <h2>Job Search</h2>
+      <div class="row"><span>Live applications</span><span class="v big">11</span></div>
+      <ul>
+        <li>NAPA Store Manager, Bethel Park — applied Dec 23 (newest)</li>
+        <li>Buildingstars Account Manager · Scrubs on Wheels Mobile Store Mgr</li>
+        <li>Rowan Store Manager · Texas Roadhouse Service Mgr (Robinson + Washington)</li>
+        <li>Blackbird Health Clinic Coordinator · Penguin Clean Ops Mgr</li>
+        <li>Nulf Lead Property Mgr (Culture Index done) · Culinaire Catering Sales · Carrier Sr. Sales Coordinator</li>
+        <li>Sweeps 6 AM / 2 PM / 7 PM daily — next tonight 7 PM</li>
+        <li>Floor $60k, ask $70k · W-2 stability · no relocation</li>
+      </ul>
+    </div>
+
+    <div class="card" id="health">
+      <h2>Health</h2>
+      <div class="row"><span>Calories today so far</span><span class="v">~3,164 kcal</span></div>
+      <div class="row"><span>Insurance</span><span class="v">UPMC Advantage Gold HSA — Partner Network</span></div>
+      <div class="row"><span>Coverage</span><span class="v">Jan 1 – Dec 31, 2027 · $323.15/mo</span></div>
+      <div class="row"><span>Member ID</span><span class="v">Issued after Dec 24 premium posts</span></div>
+      <ul>
+        <li>Dec 23 episode: wobbly/lightheaded standing at 11 AM appt — resolved, fine through last appt</li>
+        <li>Lakeside packet dropped off Dec 23 — registration after Jan 1 with insurance card; wait 3–6 weeks; one form left (Consent for Treatment, Payment &amp; Healthcare Operations) — in hand</li>
+        <li>Dermatology (arm lump): Vujevich, Dr. Little, May 21 placeholder once member ID exists</li>
+        <li>Doctor goals: weight plan + calorie deficit · GLP-1 (Zepbound, sleep apnea) · sleep medicine referral</li>
+        <li>Helio strap: worn day + night · Sleep Breathing Monitor on</li>
+      </ul>
+    </div>
+
+    <div class="card" id="home">
+      <h2>Home &amp; Car</h2>
+      <ul>
+        <li>Cleaning: 20 min/day — Dec 23 check-in unanswered</li>
+        <li>Car: 2020 Ford Escape SE Hybrid · ~183,000 mi · ~$14,000 owed (Ally $427.84/mo)</li>
+        <li>Headlight: low beam, passenger side — photo still owed (rain delay)</li>
+        <li>Windshield crack (passenger side) — replace before deep cold</li>
+        <li>Insurance: Progressive #990854416 thru Feb 12, 2027 · Inspection thru Nov 2027 · Registration thru Apr 30, 2027</li>
+        <li>Top step of stairs disconnected — needs drill + screws</li>
+        <li>Birth certificate: lost — reorder held for funding/time</li>
+      </ul>
+    </div>
+
+    <div class="card" id="projects">
+      <h2>Projects</h2>
+      <ul>
+        <li><b>Wildcard Discord bot</b> — live 24/7, 50 commands; chess retest pending; Groq key needed for /convo</li>
+        <li><b>Streamline Worship</b> — church presentation app; portable .exe built</li>
+        <li><b>Carriage Park</b> — room diagrams → floor plan PDF, still measuring</li>
+        <li><b>Project Zero</b> — paused Dec 18</li>
+        <li>Dog: Bear (German Shepherd) — Maria handles vet/license</li>
+      </ul>
+    </div>
+
+    <div class="card" id="steelers">
+      <h2>Steelers</h2>
+      <ul>
+        <li>Sun Dec 27 vs Carolina — Will Howard starts (NFL debut); Rudolph out (hamstring)</li>
+        <li>Jan 3 at Tennessee · Jan 10 at Baltimore</li>
+        <li>Playoff odds ~92%</li>
+      </ul>
+    </div>
+
+    <div class="card" id="queue">
+      <h2>Waiting / Tonight</h2>
+      <ul>
+        <li>Message queue: <b>2 items</b> — headlight photo · John Betz install date (waiting on Betz)</li>
+        <li>Tonight ~7:46 PM — Google recovery link reminder (link expires ~Dec 24)</li>
+        <li>Tonight ~8:51 PM — Sports Plus cancel reminder · Ally app December check</li>
+        <li>Future: Rehash appointment Mon Dec 28, 9–11 AM</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="foot">Maintained by Jarvis · Numbers as of Dec 23, 2026 evening · Basic login is a lock screen, not bank-grade security</div>
+</div>
+
+<script>
+  const KEY = "nathans-dashboard-pw-hash";
+  const gateMsg = document.getElementById('gate-msg');
+  const pw = document.getElementById('pw');
+  const pw2 = document.getElementById('pw2');
+  const btn = document.getElementById('gate-btn');
+  const err = document.getElementById('gate-err');
+  const existing = localStorage.getItem(KEY);
+  if (!existing) {
+    gateMsg.textContent = "First visit — set a password for this dashboard.";
+    pw2.style.display = "block";
+    btn.textContent = "Set password";
+  }
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function submit() {
+    err.textContent = "";
+    const val = pw.value;
+    if (!val) { err.textContent = "Enter a password."; return; }
+    const hash = await sha256(val);
+    if (!existing) {
+      if (val !== pw2.value) { err.textContent = "Passwords don't match."; return; }
+      localStorage.setItem(KEY, hash);
+      unlock();
+    } else if (hash === existing) {
+      unlock();
+    } else {
+      err.textContent = "Wrong password.";
+    }
+  }
+  function unlock() {
+    document.getElementById('gate').style.display = "none";
+    document.getElementById('app').style.display = "block";
+  }
+  btn.addEventListener('click', submit);
+  pw.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  pw2.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+</script>
+</body>
+</html>
