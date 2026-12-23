@@ -6,10 +6,10 @@
 <title>Nathan's Dashboard</title>
 <style>
   :root{
-    --bg:#0a0e1a; --card:#141a2c; --card2:#1c2438; --inset:#0e1322;
-    --text:#f2f5fb; --muted:#8b98b4; --muted2:#64718e;
-    --blue:#3b82f6; --cyan:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#f87171; --violet:#a78bfa;
-    --line:rgba(255,255,255,.07); --tabbar:rgba(16,21,38,.92);
+    --bg:#0a0a0c; --card:#141416; --card2:#1e1e22; --inset:#0e0e10;
+    --text:#f4f4f5; --muted:#a1a1aa; --muted2:#6b6b74;
+    --blue:#b6f34c; --cyan:#84cc16; --green:#4ade80; --amber:#fbbf24; --red:#f87171; --violet:#d4d4d8;
+    --line:rgba(255,255,255,.07); --tabbar:rgba(14,14,16,.92);
   }
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
   body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif; font-size:15.5px; line-height:1.45; padding:0 14px 96px; max-width:780px; margin:0 auto;}
@@ -90,7 +90,7 @@
   #gate h1{font-size:19px;}
   #gate p{color:var(--muted); font-size:14px; margin:8px 0 16px;}
   #gate input{width:100%; padding:13px; border-radius:12px; border:1px solid var(--line); background:var(--inset); color:var(--text); font-size:17px; margin-bottom:10px;}
-  #gate button{width:100%; padding:13px; border:none; border-radius:12px; background:var(--blue); color:#fff; font-size:16px; font-weight:700; cursor:pointer;}
+  #gate button{width:100%; padding:13px; border:none; border-radius:12px; background:var(--blue); color:#131302; font-size:16px; font-weight:700; cursor:pointer;}
   #gate .err{color:var(--red); font-size:13.5px; min-height:18px; margin-top:8px;}
   #app{display:none;}
 </style>
@@ -99,7 +99,7 @@
 
 <div id="gate">
   <div class="box">
-    <div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b6f34c" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
     <h1>Nathan's Dashboard</h1>
     <p id="gate-msg">Enter your password to continue.</p>
     <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
@@ -124,18 +124,18 @@
       <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/></svg>Life Meter</h3>
       <div class="meterRow">
         <svg width="118" height="118" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#1c2438" stroke-width="11"/>
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#3b82f6" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="280.9" transform="rotate(-90 60 60)"/>
-          <circle cx="60" cy="60" r="40" fill="none" stroke="#1c2438" stroke-width="8"/>
-          <circle cx="60" cy="60" r="40" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="22.6" transform="rotate(-90 60 60)"/>
-          <text x="60" y="58" text-anchor="middle" fill="#f2f5fb" font-size="21" font-weight="700">14%</text>
-          <text x="60" y="74" text-anchor="middle" fill="#8b98b4" font-size="9.5">TO GOAL</text>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#1e1e22" stroke-width="11"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#b6f34c" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="280.9" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#1e1e22" stroke-width="8"/>
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="22.6" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" fill="#f4f4f5" font-size="21" font-weight="700">14%</text>
+          <text x="60" y="74" text-anchor="middle" fill="#a1a1aa" font-size="9.5">TO GOAL</text>
         </svg>
         <div class="meterText">
           <div class="barlabel"><span>Progress to plan</span><b>91%</b></div>
-          <div class="bar"><div style="width:91%; background:linear-gradient(90deg,#34d399,#22d3ee);"></div></div>
+          <div class="bar"><div style="width:91%; background:linear-gradient(90deg,#4ade80,#84cc16);"></div></div>
           <div class="barlabel"><span>Progress to goal</span><b>14%</b></div>
-          <div class="bar"><div style="width:14%; background:linear-gradient(90deg,#3b82f6,#22d3ee);"></div></div>
+          <div class="bar"><div style="width:14%; background:linear-gradient(90deg,#b6f34c,#84cc16);"></div></div>
           <div class="row"><span class="muted">Weakest domains</span><span class="v">Finances 78%<br>Adult systems 70%</span></div>
         </div>
       </div>
@@ -172,17 +172,17 @@
     <div class="card">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Waiting on you · 2</h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Headlight photo</b> — low beam, passenger side</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>John Betz install date</b> — waiting on Betz to reply</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#b6f34c" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Headlight photo</b> — low beam, passenger side</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#b6f34c" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>John Betz install date</b> — waiting on Betz to reply</span></li>
       </ul>
     </div>
 
     <div class="card">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg>Today</h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>4 appointments · <b>127.13 miles</b> logged</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>NAPA application in — <b>11 live</b></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Lakeside packet dropped off</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>4 appointments · <b>127.13 miles</b> logged</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>NAPA application in — <b>11 live</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Lakeside packet dropped off</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>11 AM episode — wobbly standing, resolved same day</span></li>
       </ul>
     </div>
@@ -197,7 +197,7 @@
       <div class="barlabel"><span>Phase B · General savings</span><b>$0 / $2,000</b></div>
       <div class="bar"><div style="width:0%"></div></div>
       <div class="barlabel"><span>After Dec 24 split (projected)</span><b>~$2,730 / $3,000 · 91%</b></div>
-      <div class="bar"><div style="width:91%; background:linear-gradient(90deg,#a78bfa,#3b82f6);"></div></div>
+      <div class="bar"><div style="width:91%; background:linear-gradient(90deg,#a78bfa,#b6f34c);"></div></div>
       <div class="row"><span>Status</span><span class="v">RESTRICTED · Stage 1</span></div>
       <div class="row"><span>Meal allowance</span><span class="v">$15 / workday</span></div>
       <div class="row"><span>Gas this week</span><span class="v">$89 / $175</span></div>
@@ -218,16 +218,16 @@
       <div class="body">
         <div class="stack">
           <div style="width:27.3%; background:#f87171;"></div>
-          <div style="width:49.4%; background:#3b82f6;"></div>
+          <div style="width:49.4%; background:#b6f34c;"></div>
           <div style="width:11.4%; background:#fbbf24;"></div>
-          <div style="width:4.0%; background:#34d399;"></div>
+          <div style="width:4.0%; background:#4ade80;"></div>
           <div style="width:7.9%; background:#64718e;"></div>
         </div>
         <div class="legend">
           <span><i style="background:#f87171"></i>Tax<b>$1,685.94</b></span>
-          <span><i style="background:#3b82f6"></i>Vault — rent, restoration, savings<b>~$3,059</b></span>
+          <span><i style="background:#b6f34c"></i>Vault — rent, restoration, savings<b>~$3,059</b></span>
           <span><i style="background:#fbbf24"></i>Bills due<b>$706.78</b></span>
-          <span><i style="background:#34d399"></i>Christmas<b>$250</b></span>
+          <span><i style="background:#4ade80"></i>Christmas<b>$250</b></span>
           <span><i style="background:#64718e"></i>Gas + food + buffer<b>$485</b></span>
         </div>
         <div style="height:10px"></div>
@@ -264,10 +264,10 @@
       <div class="body">
         <div class="meterRow">
           <svg width="92" height="92" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#1c2438" stroke-width="11"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#1e1e22" stroke-width="11"/>
             <circle cx="60" cy="60" r="50" fill="none" stroke="#fbbf24" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="228" transform="rotate(-90 60 60)"/>
-            <text x="60" y="59" text-anchor="middle" fill="#f2f5fb" font-size="24" font-weight="700">563</text>
-            <text x="60" y="76" text-anchor="middle" fill="#8b98b4" font-size="9">MORTGAGE MID</text>
+            <text x="60" y="59" text-anchor="middle" fill="#f4f4f5" font-size="24" font-weight="700">563</text>
+            <text x="60" y="76" text-anchor="middle" fill="#a1a1aa" font-size="9">MORTGAGE MID</text>
           </svg>
           <div class="meterText">
             <div class="row"><span class="muted">FICO 8 · EQ / TU / EX</span><span class="v">566 · 580 · 569</span></div>
