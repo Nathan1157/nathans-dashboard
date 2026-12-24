@@ -3,29 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Nathan's Dashboard</title>
+<title>Nathan Thayer — Personal Dashboard</title>
 <style>
   :root{
-    --bg:#0a0a0c; --card:#141416; --card2:#1e1e22; --inset:#0e0e10;
-    --text:#f4f4f5; --muted:#a1a1aa; --muted2:#6b6b74;
-    --blue:#b6f34c; --cyan:#84cc16; --green:#4ade80; --amber:#fbbf24; --red:#f87171; --violet:#d4d4d8;
-    --line:rgba(255,255,255,.07); --tabbar:rgba(14,14,16,.92);
+    --bg:#f4f5f7; --card:#ffffff; --card2:#eceef1; --inset:#f7f8f9;
+    --text:#101216; --muted:#5c6675; --muted2:#8b94a3;
+    --accent:#5da30d; --accent-soft:#eef7dd; --green:#16a34a; --amber:#d97706; --red:#dc2626;
+    --line:#e3e6ea; --tabbar:rgba(255,255,255,.94); --shadow:0 1px 3px rgba(16,18,22,.05), 0 4px 14px rgba(16,18,22,.04);
   }
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
   body{background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif; font-size:15.5px; line-height:1.45; padding:0 14px 96px; max-width:780px; margin:0 auto;}
 
-  header{position:sticky; top:0; z-index:5; background:linear-gradient(var(--bg) 82%, transparent); padding:16px 0 12px;}
-  header .top{display:flex; justify-content:space-between; align-items:center;}
-  header h1{font-size:20px; font-weight:700; letter-spacing:-.01em;}
-  header .sub{color:var(--muted); font-size:12.5px; margin-top:3px;}
-  .statusdot{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--amber); background:rgba(251,191,36,.10); border:1px solid rgba(251,191,36,.35); padding:4px 10px; border-radius:999px;}
+  /* professional header */
+  header{position:sticky; top:0; z-index:5; background:var(--bg); padding:14px 0 10px;}
+  .masthead{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:16px 18px; display:flex; align-items:center; gap:14px;}
+  .avatar{width:48px; height:48px; border-radius:50%; background:#101216; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px; letter-spacing:.02em; flex:none;}
+  .masthead .who{flex:1; min-width:0;}
+  .masthead h1{font-size:18.5px; font-weight:700; letter-spacing:-.01em;}
+  .masthead .role{color:var(--muted); font-size:13px; margin-top:1px;}
+  .statusdot{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--amber); background:#fdf3e3; border:1px solid #f0dcb8; padding:5px 11px; border-radius:999px; white-space:nowrap;}
   .statusdot::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--amber);}
+  .dateline{color:var(--muted2); font-size:12.5px; margin-top:9px; padding:0 4px; display:flex; justify-content:space-between;}
 
-  section{display:none; padding-top:6px;}
+  section{display:none; padding-top:12px;}
   section.active{display:block; animation:fade .18s ease;}
   @keyframes fade{from{opacity:0; transform:translateY(3px);} to{opacity:1; transform:none;}}
 
-  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:12px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:18px; margin-bottom:12px;}
   .card h3{font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); display:flex; align-items:center; gap:7px; margin-bottom:14px;}
   .card h3 svg{width:15px; height:15px; stroke:var(--muted);}
   .card > button.head{width:100%; background:none; border:none; color:var(--text); display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:16px; font-weight:650; text-align:left; padding:0;}
@@ -35,7 +39,7 @@
   .card.open .body{display:block;}
 
   .kpis{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;}
-  .kpi{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px;}
+  .kpi{background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:16px;}
   .kpi .label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; font-weight:600; display:flex; gap:6px; align-items:center;}
   .kpi .label svg{width:14px; height:14px; stroke:var(--muted);}
   .kpi .num{font-size:27px; font-weight:750; letter-spacing:-.02em; margin-top:5px;}
@@ -57,40 +61,44 @@
   li{padding:7px 0; font-size:15px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:flex-start;}
   li:last-child{border-bottom:none;}
   li svg{width:16px; height:16px; flex:none; margin-top:2px;}
-  .alert{display:flex; gap:10px; border:1px solid rgba(251,191,36,.35); background:rgba(251,191,36,.07); border-radius:16px; padding:13px 15px; font-size:14.5px; margin-bottom:12px; align-items:flex-start;}
+  .alert{display:flex; gap:10px; border:1px solid #f0dcb8; background:#fdf8ec; border-radius:16px; padding:13px 15px; font-size:14.5px; margin-bottom:12px; align-items:flex-start;}
   .alert svg{width:18px; height:18px; flex:none; margin-top:1px;}
   .foot{color:var(--muted2); font-size:12px; text-align:center; margin:16px 0 4px;}
 
-  /* forecast bars */
   .fbar{display:grid; grid-template-columns:64px 1fr 92px; align-items:center; gap:10px; padding:6px 0; font-size:14px;}
   .fbar .track{height:10px; background:var(--card2); border-radius:99px; overflow:hidden;}
-  .fbar .fill{height:100%; border-radius:99px; background:linear-gradient(90deg, var(--blue), var(--cyan));}
+  .fbar .fill{height:100%; border-radius:99px; background:linear-gradient(90deg, var(--accent), #84cc16);}
   .fbar .amt{text-align:right; font-weight:650;}
-  .fbar.dim .fill{background:var(--muted2);}
   .fbar .when{color:var(--muted);}
 
-  /* split stacked bar */
-  .stack{display:flex; height:16px; border-radius:99px; overflow:hidden; margin:4px 0 12px;}
+  .stack{display:flex; height:16px; border-radius:99px; overflow:hidden; margin:4px 0 12px; border:1px solid var(--line);}
   .stack > div{height:100%;}
   .legend{display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; font-size:13.5px;}
   .legend span{display:flex; align-items:center; gap:7px; color:var(--muted);}
   .legend i{width:9px; height:9px; border-radius:3px; flex:none;}
   .legend b{color:var(--text); margin-left:auto; font-weight:600;}
 
-  /* bottom tabs */
+  .goalrow{display:flex; gap:11px; padding:9px 0; border-bottom:1px solid var(--line); align-items:flex-start;}
+  .goalrow:last-child{border-bottom:none;}
+  .goalrow .g-ic{width:34px; height:34px; border-radius:10px; background:var(--inset); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex:none;}
+  .goalrow .g-ic svg{width:17px; height:17px;}
+  .goalrow .g-main{flex:1;}
+  .goalrow .g-name{font-weight:650; font-size:15px;}
+  .goalrow .g-note{color:var(--muted); font-size:13px; margin-top:1px;}
+  .goalrow .g-status{font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; padding-top:3px;}
+
   nav#tabs{position:fixed; left:0; right:0; bottom:0; z-index:6; background:var(--tabbar); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line); display:flex; padding:8px 6px calc(8px + env(safe-area-inset-bottom)); max-width:780px; margin:0 auto;}
   nav#tabs button{flex:1; background:none; border:none; color:var(--muted2); font-size:11px; font-weight:600; padding:6px 2px 4px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; border-radius:12px;}
   nav#tabs button svg{width:21px; height:21px;}
-  nav#tabs button.on{color:var(--blue);}
+  nav#tabs button.on{color:#101216; background:var(--inset);}
 
-  /* login gate */
   #gate{position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center; z-index:20; padding:16px;}
-  #gate .box{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:30px 24px; width:min(350px,94vw); text-align:center;}
-  #gate .lock{width:46px; height:46px; margin:0 auto 12px; background:var(--card2); border-radius:14px; display:flex; align-items:center; justify-content:center;}
+  #gate .box{background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:30px 24px; width:min(350px,94vw); text-align:center;}
+  #gate .lock{width:46px; height:46px; margin:0 auto 12px; background:#101216; border-radius:14px; display:flex; align-items:center; justify-content:center;}
   #gate h1{font-size:19px;}
   #gate p{color:var(--muted); font-size:14px; margin:8px 0 16px;}
   #gate input{width:100%; padding:13px; border-radius:12px; border:1px solid var(--line); background:var(--inset); color:var(--text); font-size:17px; margin-bottom:10px;}
-  #gate button{width:100%; padding:13px; border:none; border-radius:12px; background:var(--blue); color:#131302; font-size:16px; font-weight:700; cursor:pointer;}
+  #gate button{width:100%; padding:13px; border:none; border-radius:12px; background:#101216; color:#fff; font-size:16px; font-weight:700; cursor:pointer;}
   #gate .err{color:var(--red); font-size:13.5px; min-height:18px; margin-top:8px;}
   #app{display:none;}
 </style>
@@ -99,7 +107,7 @@
 
 <div id="gate">
   <div class="box">
-    <div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b6f34c" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
     <h1>Nathan's Dashboard</h1>
     <p id="gate-msg">Enter your password to continue.</p>
     <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
@@ -111,11 +119,15 @@
 
 <div id="app">
   <header>
-    <div class="top">
-      <h1>Dashboard</h1>
+    <div class="masthead">
+      <div class="avatar">NT</div>
+      <div class="who">
+        <h1>Nathan Thayer</h1>
+        <div class="role">Personal Dashboard · Finances, Health, Work &amp; Life</div>
+      </div>
       <span class="statusdot">SLIPPING</span>
     </div>
-    <div class="sub">Wednesday, Dec 23, 2026 · Canonsburg, PA</div>
+    <div class="dateline"><span>Wednesday, December 23, 2026</span><span>Canonsburg, PA</span></div>
   </header>
 
   <!-- ============ OVERVIEW ============ -->
@@ -124,18 +136,18 @@
       <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/></svg>Life Meter</h3>
       <div class="meterRow">
         <svg width="118" height="118" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#1e1e22" stroke-width="11"/>
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#b6f34c" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="280.9" transform="rotate(-90 60 60)"/>
-          <circle cx="60" cy="60" r="40" fill="none" stroke="#1e1e22" stroke-width="8"/>
-          <circle cx="60" cy="60" r="40" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="22.6" transform="rotate(-90 60 60)"/>
-          <text x="60" y="58" text-anchor="middle" fill="#f4f4f5" font-size="21" font-weight="700">14%</text>
-          <text x="60" y="74" text-anchor="middle" fill="#a1a1aa" font-size="9.5">TO GOAL</text>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#eceef1" stroke-width="11"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#101216" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="280.9" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#eceef1" stroke-width="8"/>
+          <circle cx="60" cy="60" r="40" fill="none" stroke="#5da30d" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="22.6" transform="rotate(-90 60 60)"/>
+          <text x="60" y="58" text-anchor="middle" fill="#101216" font-size="21" font-weight="700">14%</text>
+          <text x="60" y="74" text-anchor="middle" fill="#8b94a3" font-size="9.5">TO GOAL</text>
         </svg>
         <div class="meterText">
           <div class="barlabel"><span>Progress to plan</span><b>91%</b></div>
-          <div class="bar"><div style="width:91%; background:linear-gradient(90deg,#4ade80,#84cc16);"></div></div>
+          <div class="bar"><div style="width:91%; background:#5da30d;"></div></div>
           <div class="barlabel"><span>Progress to goal</span><b>14%</b></div>
-          <div class="bar"><div style="width:14%; background:linear-gradient(90deg,#b6f34c,#84cc16);"></div></div>
+          <div class="bar"><div style="width:14%; background:#101216;"></div></div>
           <div class="row"><span class="muted">Weakest domains</span><span class="v">Finances 78%<br>Adult systems 70%</span></div>
         </div>
       </div>
@@ -164,26 +176,61 @@
       </div>
     </div>
 
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 5-3 5-3-5z"/></svg>Goals</h3>
+      <div class="goalrow">
+        <div class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2 2.6-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3"/></svg></div>
+        <div class="g-main"><div class="g-name">Fix my finances</div><div class="g-note">RESTRICTED · Stage 1 · Phase A fills Dec 24</div></div>
+        <div class="g-status">In progress</div>
+      </div>
+      <div class="goalrow">
+        <div class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <div class="g-main"><div class="g-name">Stay on top of monthly bills</div><div class="g-note">Reminders Mon/Thu · no missed payments</div></div>
+        <div class="g-status">On track</div>
+      </div>
+      <div class="goalrow">
+        <div class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+        <div class="g-main"><div class="g-name">New job — benefits &amp; stability</div><div class="g-note">11 applications live · floor $60k, ask $70k</div></div>
+        <div class="g-status">Searching</div>
+      </div>
+      <div class="goalrow">
+        <div class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><path d="M3 16V8l4-4h10l4 4v8"/><path d="M3 16h4l2 3h6l2-3h4"/><circle cx="7.5" cy="16.5" r=".5"/><circle cx="16.5" cy="16.5" r=".5"/></svg></div>
+        <div class="g-main"><div class="g-name">$3–4k truck in 2027</div><div class="g-note">Funded only from surplus, after the savings waterfall</div></div>
+        <div class="g-status">$0 saved</div>
+      </div>
+      <div class="goalrow">
+        <div class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6.1a5 5 0 1 1 7.5 6.5z"/></svg></div>
+        <div class="g-main"><div class="g-name">Health fix — 2027 care plan</div><div class="g-note">PCP in January · labs · GLP-1 · sleep</div></div>
+        <div class="g-status">Underway</div>
+      </div>
+      <div class="goalrow">
+        <div class="g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 15.2c2.8.3 5 2 5.5 4.8"/></svg></div>
+        <div class="g-main"><div class="g-name">Build a social circle</div><div class="g-note">Robotics · games · Marvel · music · GASP Jan 9</div></div>
+        <div class="g-status">Starting</div>
+      </div>
+    </div>
+
     <div class="alert">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
       <div><b>Tonight</b> — 7:46 PM: Google recovery link (expires ~tomorrow) · 8:51 PM: Sports Plus cancel + Ally app check</div>
     </div>
 
     <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Waiting on you · 2</h3>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Waiting on you · 3</h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#b6f34c" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Headlight photo</b> — low beam, passenger side</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#b6f34c" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>John Betz install date</b> — waiting on Betz to reply</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Headlight photo</b> — low beam, passenger side</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>John Betz install date</b> — waiting on Betz to reply</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#101216" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span><b>Job sweep results</b> — 7 PM sweep headline in your queue (3 listings to review)</span></li>
       </ul>
     </div>
 
     <div class="card">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg>Today</h3>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>4 appointments · <b>127.13 miles</b> logged</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>NAPA application in — <b>11 live</b></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Lakeside packet dropped off</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>11 AM episode — wobbly standing, resolved same day</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>4 appointments · <b>127.13 miles</b> logged</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>NAPA application in — <b>11 live</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Lakeside packet dropped off</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>11 AM episode — wobbly standing, resolved same day</span></li>
       </ul>
     </div>
   </section>
@@ -191,17 +238,23 @@
   <!-- ============ MONEY ============ -->
   <section id="s-money">
     <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2 2.6-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3"/></svg>Savings Waterfall</h3>
-      <div class="barlabel"><span>Phase A · Emergency fund</span><b>$0 / $1,000</b></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="barlabel"><span>Phase B · General savings</span><b>$0 / $2,000</b></div>
-      <div class="bar"><div style="width:0%"></div></div>
-      <div class="barlabel"><span>After Dec 24 split (projected)</span><b>~$2,730 / $3,000 · 91%</b></div>
-      <div class="bar"><div style="width:91%; background:linear-gradient(90deg,#a78bfa,#b6f34c);"></div></div>
-      <div class="row"><span>Status</span><span class="v">RESTRICTED · Stage 1</span></div>
-      <div class="row"><span>Meal allowance</span><span class="v">$15 / workday</span></div>
-      <div class="row"><span>Gas this week</span><span class="v">$89 / $175</span></div>
-      <div class="row"><span>Tax accrued</span><span class="v">$451.14</span></div>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2 2.6-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3"/></svg>All Funds &amp; Buckets</h3>
+      <div class="barlabel"><span>Emergency fund · Phase A</span><b>$0 / $1,000</b></div>
+      <div class="bar"><div style="width:0%; background:#101216;"></div></div>
+      <div class="barlabel"><span>General savings · Phase B</span><b>$0 / $2,000</b></div>
+      <div class="bar"><div style="width:0%; background:#101216;"></div></div>
+      <div class="barlabel"><span>House fund · starts at $3,000 held</span><b>$0</b></div>
+      <div class="bar"><div style="width:0%; background:#101216;"></div></div>
+      <div class="barlabel"><span>Truck fund · 2027</span><b>$0 / $3,000–4,000</b></div>
+      <div class="bar"><div style="width:0%; background:#101216;"></div></div>
+      <div class="barlabel"><span>Rent fund · due Jan 1</span><b>$223.54 / $850</b></div>
+      <div class="bar"><div style="width:26%; background:#5da30d;"></div></div>
+      <div class="row"><span>Tax reserve accrued</span><span class="v">$451.14</span></div>
+      <div class="row"><span>Gas · this week</span><span class="v">$89 / $175</span></div>
+      <div class="row"><span>Food allowance</span><span class="v">$15 / workday</span></div>
+      <div class="row"><span>Christmas</span><span class="v">$250 in Dec 24 split</span></div>
+      <div class="row"><span>Roth IRA</span><span class="v muted">Planned · after employer match sorted</span></div>
+      <div class="row"><span>Truck fund rule</span><span class="v muted">Surplus only · after emergency + savings</span></div>
     </div>
 
     <div class="card">
@@ -210,25 +263,27 @@
       <div class="row"><span>Vault · Jan rent earmark</span><span class="v">$223.54</span></div>
       <div class="row"><span>Apple Cash</span><span class="v">$71.56</span></div>
       <div class="row"><span>Cash App</span><span class="v">$16.44</span></div>
+      <div class="row"><span>Status</span><span class="v">RESTRICTED · Stage 1</span></div>
       <div class="row"><span>$250 buffer</span><span class="v muted">Set in Dec 24 split</span></div>
+      <div class="row"><span>After Dec 24 split (projected)</span><span class="v">Reserves ~$2,730 / $3,000</span></div>
     </div>
 
     <div class="card">
       <button class="head">Dec 24 Split · $6,173.99 <span class="chev">▾</span></button>
       <div class="body">
         <div class="stack">
-          <div style="width:27.3%; background:#f87171;"></div>
-          <div style="width:49.4%; background:#b6f34c;"></div>
-          <div style="width:11.4%; background:#fbbf24;"></div>
-          <div style="width:4.0%; background:#4ade80;"></div>
-          <div style="width:7.9%; background:#64718e;"></div>
+          <div style="width:27.3%; background:#dc2626;"></div>
+          <div style="width:49.4%; background:#5da30d;"></div>
+          <div style="width:11.4%; background:#f59e0b;"></div>
+          <div style="width:4.0%; background:#16a34a;"></div>
+          <div style="width:7.9%; background:#9ca3af;"></div>
         </div>
         <div class="legend">
-          <span><i style="background:#f87171"></i>Tax<b>$1,685.94</b></span>
-          <span><i style="background:#b6f34c"></i>Vault — rent, restoration, savings<b>~$3,059</b></span>
-          <span><i style="background:#fbbf24"></i>Bills due<b>$706.78</b></span>
-          <span><i style="background:#4ade80"></i>Christmas<b>$250</b></span>
-          <span><i style="background:#64718e"></i>Gas + food + buffer<b>$485</b></span>
+          <span><i style="background:#dc2626"></i>Tax<b>$1,685.94</b></span>
+          <span><i style="background:#5da30d"></i>Vault — rent, restoration, savings<b>~$3,059</b></span>
+          <span><i style="background:#f59e0b"></i>Bills due<b>$706.78</b></span>
+          <span><i style="background:#16a34a"></i>Christmas<b>$250</b></span>
+          <span><i style="background:#9ca3af"></i>Gas + food + buffer<b>$485</b></span>
         </div>
         <div style="height:10px"></div>
         <div class="row"><span>Tax → TurboTax card</span><span class="v">$1,685.94</span></div>
@@ -255,31 +310,8 @@
           <li><span><b>Jan 12</b> — Capital One deposit $200 deadline</span></li>
           <li><span><b>Monthly</b> — Ally $427.84 · myFICO $31.75 · Patreon $7.95 · DigitalOcean $12.72</span></li>
           <li><span>West Penn Equal Payment Plan $351/mo — <b>decision pending</b></span></li>
+          <li><span>Bill reminders run Mondays + Thursdays</span></li>
         </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <button class="head">Also Tracking <span class="chev">▾</span></button>
-      <div class="body">
-        <ul>
-          <li><span><b>Flooring deal</b> — $10/carton for the Carriage Park rental · landlord permission still the gating question · no spend approved</span></li>
-          <li><span><b>Maria receivable</b> — $42.81 inbound</span></li>
-          <li><span><b>Oil life</b> — 48% at Dec 18 · ask Wednesdays · budget at ≤20%</span></li>
-          <li><span><b>Haircut</b> — last ~Dec 7 · nudge Dec 28 · window Dec 28–Jan 4</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <button class="head">House Plan <span class="chev">▾</span></button>
-      <div class="body">
-        <div class="row"><span>Target</span><span class="v">~$150k · nice house, okay area</span></div>
-        <div class="row"><span>Loan route</span><span class="v">FHA · rent-to-own parked</span></div>
-        <div class="row"><span>House fund starts</span><span class="v">After $3,000 reserves held</span></div>
-        <div class="row"><span>Weekly rule</span><span class="v">Check &gt;$1,300 → reserves after tax, bills, $250 buffer</span></div>
-        <div class="row"><span>Assistance check</span><span class="v">Apr 1, 2027 (bonus only, never forecast)</span></div>
-        <div class="row"><span>Survive / stable / ideal</span><span class="v">~$1,140 / $1,450 / $1,650 per week</span></div>
       </div>
     </div>
 
@@ -297,14 +329,39 @@
     </div>
 
     <div class="card">
+      <button class="head">House Plan <span class="chev">▾</span></button>
+      <div class="body">
+        <div class="row"><span>Target</span><span class="v">~$150k · nice house, okay area</span></div>
+        <div class="row"><span>Loan route</span><span class="v">FHA · rent-to-own parked</span></div>
+        <div class="row"><span>House fund starts</span><span class="v">After $3,000 reserves held</span></div>
+        <div class="row"><span>Weekly rule</span><span class="v">Check &gt;$1,300 → reserves after tax, bills, $250 buffer</span></div>
+        <div class="row"><span>Assistance check</span><span class="v">Apr 1, 2027 (bonus only, never forecast)</span></div>
+        <div class="row"><span>Survive / stable / ideal</span><span class="v">~$1,140 / $1,450 / $1,650 per week</span></div>
+        <div class="row"><span>Later option</span><span class="v muted">Duplex / rental income — unchosen, years out</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="head">Also Tracking <span class="chev">▾</span></button>
+      <div class="body">
+        <ul>
+          <li><span><b>Flooring deal</b> — $10/carton for the Carriage Park rental · landlord permission still the gating question · no spend approved</span></li>
+          <li><span><b>Maria receivable</b> — $42.81 inbound</span></li>
+          <li><span><b>Oil life</b> — 48% at Dec 18 · asked Wednesdays · budget at ≤20%</span></li>
+          <li><span><b>Haircut</b> — last ~Dec 7 · nudge Dec 28 · window Dec 28–Jan 4</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
       <button class="head">Credit Recovery <span class="chev">▾</span></button>
       <div class="body">
         <div class="meterRow">
           <svg width="92" height="92" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#1e1e22" stroke-width="11"/>
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#fbbf24" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="228" transform="rotate(-90 60 60)"/>
-            <text x="60" y="59" text-anchor="middle" fill="#f4f4f5" font-size="24" font-weight="700">563</text>
-            <text x="60" y="76" text-anchor="middle" fill="#a1a1aa" font-size="9">MORTGAGE MID</text>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#eceef1" stroke-width="11"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#d97706" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="228" transform="rotate(-90 60 60)"/>
+            <text x="60" y="59" text-anchor="middle" fill="#101216" font-size="24" font-weight="700">563</text>
+            <text x="60" y="76" text-anchor="middle" fill="#8b94a3" font-size="9">MORTGAGE MID</text>
           </svg>
           <div class="meterText">
             <div class="row"><span class="muted">FICO 8 · EQ / TU / EX</span><span class="v">566 · 580 · 569</span></div>
@@ -313,10 +370,10 @@
           </div>
         </div>
         <ul>
-          <li><span>4 credit letters → Click2Mail <b>Dec 24</b>, $45.11</span></li>
-          <li><span>Capital One Secured — $200 deposit due <b>Jan 12</b></span></li>
+          <li><span>4 credit letters → Click2Mail <b>Dec 24</b>, $45.11 · 4 portal disputes ready (Nathan's identity step)</span></li>
+          <li><span>Capital One Secured — $200 limit · $200 deposit due <b>Jan 12</b> · keep reported balance ≤$20</span></li>
           <li><span>Sequium $330.18 — dispute sent Dec 20, paused till verified (Feb 2)</span></li>
-          <li><span>Discover $222 charge-off — deferred</span></li>
+          <li><span>Discover $222 charge-off — deferred · myFICO $31.75/mo renews ~Jan 18</span></li>
         </ul>
       </div>
     </div>
@@ -334,24 +391,7 @@
       <div class="fbar"><span class="when">Jan 28</span><div class="track"><div class="fill" style="width:3%"></div></div><span class="amt">$126.10</span></div>
       <div class="fbar"><span class="when">Feb 4</span><div class="track"><div class="fill" style="width:24%"></div></div><span class="amt">$1,486.61</span></div>
       <div class="row" style="margin-top:8px;"><span class="muted">Watch item</span><span class="v">Hunter $1,303.74 — invoice by Dec 29</span></div>
-    </div>
-
-    <div class="card">
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1"/></svg>Mileage &amp; Tax</h3>
-      <div class="kpis" style="margin-bottom:2px;">
-        <div class="kpi" style="background:var(--inset); border:none;">
-          <div class="label">Miles · 2026</div>
-          <div class="num" style="font-size:23px;">23,493</div>
-          <div class="note">Business miles logged</div>
-        </div>
-        <div class="kpi" style="background:var(--inset); border:none;">
-          <div class="label">Deduction est.</div>
-          <div class="num" style="font-size:23px;">$17,365</div>
-          <div class="note">At IRS split rates</div>
-        </div>
-      </div>
-      <div class="row"><span>Today (Dec 23)</span><span class="v">127.13 mi · $96.62</span></div>
-      <div class="row"><span>Next appointment</span><span class="v">Rehash · Mon Dec 28, 9–11 AM</span></div>
+      <div class="row"><span class="muted">Schedule</span><span class="v">Mon · Tue · Wed · Fri · Sat (off Thu + Sun)</span></div>
     </div>
 
     <div class="card">
@@ -361,9 +401,10 @@
           <li><span><b>Hunter</b> $1,303.74 — installed Dec 21, must invoice by Dec 29 calc</span></li>
           <li><span><b>Seibert</b> $157.79 — installing Dec 23</span></li>
           <li><span><b>ODonnell</b> $425.85 — installs Jan 5 → pays Jan 14</span></li>
-          <li><span><b>Schmittle</b> LVP $139.45 — installs Jan 9 → Jan 14 · Carpet $17.20 — Jan 16 → Jan 21</span></li>
+          <li><span><b>Schmittle</b> LVP $139.45 — Jan 9 → Jan 14 · Carpet $17.20 — Jan 16 → Jan 21</span></li>
           <li><span><b>Ulyas carpet</b> $961.63 — expected to cancel (water-damage case) · upside only</span></li>
           <li><span><b>Hauer</b> $567.49 — CANCELLED Dec 23 · out of Dec 31</span></li>
+          <li><span><b>Betz</b> — sold, install date pending his reply</span></li>
           <li><span>Grades — Value 2% · Good 4% · Better 5.5% · Best 7.5% · Premium 9.5%</span></li>
           <li><span>Commission pays at completion-certificate signing · no clawback once paid</span></li>
         </ul>
@@ -371,20 +412,40 @@
     </div>
 
     <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1"/></svg>Mileage &amp; Tax</h3>
+      <div class="kpis" style="margin-bottom:2px;">
+        <div class="kpi" style="background:var(--inset); border:none; box-shadow:none;">
+          <div class="label">Miles · 2026</div>
+          <div class="num" style="font-size:23px;">23,493</div>
+          <div class="note">Business miles logged</div>
+        </div>
+        <div class="kpi" style="background:var(--inset); border:none; box-shadow:none;">
+          <div class="label">Deduction est.</div>
+          <div class="num" style="font-size:23px;">$17,365</div>
+          <div class="note">At IRS split rates</div>
+        </div>
+      </div>
+      <div class="row"><span>Today (Dec 23)</span><span class="v">127.13 mi · $96.62</span></div>
+      <div class="row"><span>Next appointment</span><span class="v">Rehash · Mon Dec 28, 9–11 AM</span></div>
+      <div class="row"><span>Tax estimate</span><span class="v">~$15,445 before W-2 withholding</span></div>
+      <div class="row"><span>Status</span><span class="v">W-2 to Apr 1 · 1099 after · no back taxes</span></div>
+    </div>
+
+    <div class="card">
       <button class="head">Job Search · 11 live <span class="chev">▾</span></button>
       <div class="body">
         <ul>
           <li><span><b>NAPA</b> — Store Manager, Bethel Park · applied Dec 23</span></li>
-          <li><span><b>Buildingstars</b> — Account Manager</span></li>
-          <li><span><b>Scrubs on Wheels</b> — Mobile Store Manager</span></li>
-          <li><span><b>Rowan</b> — Store Manager, South Hills Village</span></li>
-          <li><span><b>Texas Roadhouse</b> — Service Manager ×2 (Robinson · Washington)</span></li>
-          <li><span><b>Blackbird Health</b> — Clinic Experience Coordinator</span></li>
-          <li><span><b>Penguin Clean</b> — Operations Manager</span></li>
-          <li><span><b>Nulf</b> — Lead Property Manager · Culture Index done</span></li>
-          <li><span><b>Culinaire</b> — Catering Sales Manager</span></li>
+          <li><span><b>Buildingstars</b> — Account Manager · $60k base + commission · company car</span></li>
+          <li><span><b>Scrubs on Wheels</b> — Mobile Store Manager · $70–100k posted</span></li>
+          <li><span><b>Rowan</b> — Store Manager, South Hills Village · $65–75k</span></li>
+          <li><span><b>Texas Roadhouse</b> — Service Manager ×2 (Robinson $60–80k · Washington $70–90k)</span></li>
+          <li><span><b>Blackbird Health</b> — Clinic Experience Coordinator · $30–35/hr</span></li>
+          <li><span><b>Penguin Clean</b> — Operations Manager · $60–75k</span></li>
+          <li><span><b>Nulf</b> — Lead Property Manager · $70–75k · Culture Index done</span></li>
+          <li><span><b>Culinaire</b> — Catering Sales Manager · $60–65k</span></li>
           <li><span><b>Carrier</b> — Sr. Sales Coordinator</span></li>
-          <li><span class="muted">Sweeps 6 AM / 2 PM / 7 PM · Floor $60k · Ask $70k · W-2 · No relocation</span></li>
+          <li><span class="muted">Sweeps 6 AM / 2 PM / 7 PM · 3 new listings queued from the 7 PM sweep · LinkedIn parked (ID verification)</span></li>
         </ul>
       </div>
     </div>
@@ -415,6 +476,7 @@
       <div class="row"><span>Coverage</span><span class="v">Jan 1 – Dec 31, 2027</span></div>
       <div class="row"><span>Deductible / OOP max</span><span class="v">$2,900 / $6,000</span></div>
       <div class="row"><span>Member ID</span><span class="v muted">Issued after premium posts</span></div>
+      <div class="row"><span>Pennie application / case</span><span class="v">109612459 · PA1100856477</span></div>
       <div class="row"><span>UPMC member service</span><span class="v">855-489-3494</span></div>
     </div>
 
@@ -422,24 +484,24 @@
       <button class="head">Doctors &amp; Appointments <span class="chev">▾</span></button>
       <div class="body">
         <ul>
-          <li><span><b>PCP · Lakeside, McMurray</b> — packet dropped off Dec 23. Registration needs the insurance card, so it opens after Jan 1. Wait 3–6 weeks. Last form (Consent for Treatment, Payment &amp; Healthcare Operations) is in hand.</span></li>
+          <li><span><b>PCP · Lakeside, McMurray</b> — packet dropped off Dec 23. Registration needs the insurance card, so it opens after Jan 1. Wait 3–6 weeks. Last form (Consent for Treatment, Payment &amp; Healthcare Operations) is in hand. First-available doctor accepted.</span></li>
           <li><span><b>Dermatology · arm lump</b> — Vujevich, Dr. Little: May 21 placeholder once the member ID exists.</span></li>
           <li><span><b>Visit goals</b> — weight plan + calorie deficit · GLP-1 (Zepbound, sleep apnea) · sleep medicine referral</span></li>
-          <li><span><b>Today's episode</b> — wobbly/lightheaded standing at the 11 AM appointment; resolved after rest + combo; fine through the 3 PM appointment.</span></li>
+          <li><span><b>Doctor brief</b> — one page, kept current · patterns up top, dated episodes below</span></li>
         </ul>
       </div>
     </div>
+
     <div class="card">
       <button class="head">Conditions &amp; Tracking <span class="chev">▾</span></button>
       <div class="body">
         <ul>
           <li><span><b>Sleep apnea</b> — diagnosed · drives the Zepbound route</span></li>
           <li><span><b>Thyroid</b> — untreated for years · labs at January PCP visit (add Vit D, B12, iron)</span></li>
-          <li><span><b>Arm lump</b> — purple, years · dermatology referral path open</span></li>
-          <li><span><b>Episodes</b> — Dec 22: HR 131 carrying samples (peak 151) · Dec 23: driving HR 116–123, standing wobbliness at 11 AM</span></li>
-          <li><span><b>Remedy combo</b> — 5-hour Energy + Excedrin + water + sugar · split-test planned to isolate what works</span></li>
+          <li><span><b>Arm lump</b> — purple, years · dermatology path open</span></li>
+          <li><span><b>Episodes</b> — Dec 22: HR 131 carrying samples (hourly peak 151) · Dec 23: driving HR 116–123, standing wobbliness at 11 AM, resolved after combo</span></li>
+          <li><span><b>Remedy combo</b> — 5-hour Energy + Excedrin + water + sugar · split-test planned to isolate what works · his report governs over device data</span></li>
           <li><span><b>Activity</b> — ~1,200–2,300 steps/day (Sep–Dec trend)</span></li>
-          <li><span>Doctor brief — one page, kept current for the January visit</span></li>
         </ul>
       </div>
     </div>
@@ -455,6 +517,7 @@
         <ul>
           <li><span>Watch items — fiber ~6–8 g/day · vitamin C near zero · sodium high on bagel+burrito days</span></li>
           <li><span>Grocery stock-up run — rescheduled to this check (Walmart cart $60.39 built · Costco ~$155.84)</span></li>
+          <li><span>Burgers are the favorite · small swaps only, inside his rotation</span></li>
         </ul>
       </div>
     </div>
@@ -466,9 +529,10 @@
       <button class="head">Home &amp; Cleaning <span class="chev">▾</span></button>
       <div class="body">
         <ul>
-          <li><span>Cleaning 20 min/day — Dec 23 check-in unanswered</span></li>
+          <li><span>Cleaning 20 min/day — Dec 19 ✓ · Dec 21 ✓ (40 min) · Dec 22 ✓ · Dec 23 check-in unanswered</span></li>
+          <li><span>Rooms rotate: kitchen → living/dining → bathroom · $5 dock per confirmed miss</span></li>
           <li><span>Top step of stairs disconnected — needs drill + screws</span></li>
-          <li><span>Birth certificate lost — reorder held for funding/time</span></li>
+          <li><span>Weekly car housekeeping — clean-out, samples, wipe-down, oil dipstick</span></li>
         </ul>
       </div>
     </div>
@@ -478,34 +542,12 @@
       <div class="body">
         <div class="row"><span>Owed (Ally)</span><span class="v">~$14,000 · $427.84/mo</span></div>
         <div class="row"><span>Odometer</span><span class="v">~183,000 mi</span></div>
+        <div class="row"><span>Plate / VIN</span><span class="v">MKS9271 · …B61082</span></div>
         <div class="row"><span>Headlight</span><span class="v">Low beam, passenger · photo owed</span></div>
         <div class="row"><span>Windshield</span><span class="v">Crack, passenger side</span></div>
+        <div class="row"><span>Oil life</span><span class="v">48% (Dec 18)</span></div>
         <div class="row"><span>Progressive</span><span class="v">#990854416 · thru Feb 12, 2027</span></div>
         <div class="row"><span>Inspection / Registration</span><span class="v">Nov 2027 / Apr 30, 2027</span></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <button class="head">Projects <span class="chev">▾</span></button>
-      <div class="body">
-        <ul>
-          <li><span><b>Wildcard Discord bot</b> — live 24/7 · 50 commands · chess retest pending · Groq key needed for /convo</span></li>
-          <li><span><b>Streamline Worship</b> — church presentation app · portable .exe built</span></li>
-          <li><span><b>Carriage Park</b> — room diagrams → floor plan PDF · still measuring</span></li>
-          <li><span><b>Project Zero</b> — paused Dec 18</span></li>
-          <li><span><b>Bear</b> — German Shepherd · Maria handles vet/license</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <button class="head">Steelers <span class="chev">▾</span></button>
-      <div class="body">
-        <ul>
-          <li><span><b>Sun Dec 27</b> vs Carolina — Will Howard starts (NFL debut)</span></li>
-          <li><span><b>Jan 3</b> at Tennessee · <b>Jan 10</b> at Baltimore</span></li>
-          <li><span>Playoff odds ~92%</span></li>
-        </ul>
       </div>
     </div>
 
@@ -515,7 +557,7 @@
         <ul>
           <li><span><b>Birth certificate</b> — lost · PA Vital Records ~$20 · held for funding/time</span></li>
           <li><span><b>Renters insurance</b> — planned January</span></li>
-          <li><span><b>Retirement</b> — old 401(k) search open · Roth IRA after employer match sorted</span></li>
+          <li><span><b>Retirement</b> — old 401(k) search open · Roth IRA after match sorted</span></li>
           <li><span><b>E-ZPass</b> — PA → Ohio setup not started</span></li>
           <li><span><b>Progressive shop-around</b> — January (renews Feb 12)</span></li>
           <li><span><b>Passport</b> — none · low priority · <b>Will / proxy</b> — after reserves</span></li>
@@ -529,10 +571,36 @@
       <div class="body">
         <ul>
           <li><span><b>GASP Games Day</b> — Sat Jan 9, Baldwin · free first time · reminder Jan 7</span></li>
-          <li><span>Picks awaiting your call — Bugbear Board Games (tonight, Strip District) · Marvel Trivia Tue Dec 29, Dave &amp; Buster's Homestead</span></li>
+          <li><span>Picks awaiting your call — Bugbear Board Games (Strip District) · Marvel Trivia Tue Dec 29, Dave &amp; Buster's Homestead</span></li>
           <li><span>Interests — combat robotics · video games · Marvel · music</span></li>
           <li><span>BotsIQ competitions — Mar 4 · Mar 10–11 · Apr 9–10, 2027</span></li>
           <li><span>Never Thursdays (Maria) · free/low-cost · recurring preferred</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="head">Projects <span class="chev">▾</span></button>
+      <div class="body">
+        <ul>
+          <li><span><b>Wildcard Discord bot</b> — live 24/7 · 50 commands · chess retest pending · Groq key needed for /convo</span></li>
+          <li><span><b>Streamline Worship</b> — church presentation app · portable .exe built</span></li>
+          <li><span><b>Carriage Park</b> — room diagrams → floor plan PDF · still measuring</span></li>
+          <li><span><b>Life Plan doc</b> — shared with Maria · auto-updated</span></li>
+          <li><span><b>Project Zero</b> — paused Dec 18</span></li>
+          <li><span><b>Bear</b> — German Shepherd · Maria handles vet/license</span></li>
+          <li><span><b>Maria</b> — girlfriend, Ravenna OH · Thursdays are hers</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="head">Steelers <span class="chev">▾</span></button>
+      <div class="body">
+        <ul>
+          <li><span><b>Sun Dec 27</b> vs Carolina — Will Howard starts (NFL debut)</span></li>
+          <li><span><b>Jan 3</b> at Tennessee · <b>Jan 10</b> at Baltimore</span></li>
+          <li><span>Playoff odds ~92% · news watch 6-hourly · gameday parlay drafts</span></li>
         </ul>
       </div>
     </div>
